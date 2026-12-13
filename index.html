@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Little Sorry 💌</title>
+<meta name="claude:search" content="A 17-step interactive apology website in English with jokes, a memory match game, scratch card, spin wheel, hug counter, photo upload with stickers, a runaway button and a final confetti forgiveness page. Looks like a colourful animated greeting card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ink:#2b1b3d;--pink:#ff4d8d;--purple:#7b4dff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Poppins","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffd1e8,#cdb8ff,#b8e6ff,#ffe3b8);background-size:400% 400%;animation:bg 14s ease infinite;display:flex;align-items:center;justify-content:center;padding:16px;overflow-x:hidden}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.fl{position:fixed;bottom:-60px;font-size:28px;opacity:.5;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-120vh) rotate(40deg)}}
+.sp{position:fixed;pointer-events:none;font-style:normal;font-size:14px;animation:fd .7s forwards;z-index:8}
+@keyframes fd{to{opacity:0;transform:translateY(-20px) scale(.4)}}
+#app{position:relative;z-index:2;width:100%;max-width:480px}
+.bar{height:8px;background:rgba(255,255,255,.6);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .5s}
+.cnt{font-size:12px;text-align:right;margin-bottom:6px;font-weight:600}
+.card{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:28px;padding:24px 20px;box-shadow:0 20px 50px rgba(90,40,140,.25);text-align:center;min-height:400px;margin-top:8px;animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:translateX(40px) scale(.95)}to{opacity:1;transform:none}}
+.emo{font-size:70px;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+h2{margin:8px 0;font-size:23px}p{line-height:1.6;margin:8px 0}
+button{font:inherit;font-weight:600;border:0;border-radius:40px;padding:12px 22px;cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 8px 20px rgba(123,77,255,.35);transition:transform .15s}
+button:hover{transform:scale(1.06)}button:active{transform:scale(.94)}
+button:disabled{background:#c9c0d6;box-shadow:none;cursor:not-allowed;transform:none}
+.alt{background:#fff;color:var(--purple);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.pulse{animation:pl 1s infinite}@keyframes pl{50%{box-shadow:0 0 0 12px rgba(255,77,141,0)}0%{box-shadow:0 0 0 0 rgba(255,77,141,.6)}}
+input[type=text]{width:100%;padding:12px;margin:6px 0;border-radius:16px;border:2px solid #e3d6ff;font:inherit;text-align:center}
+input[type=range]{width:100%;accent-color:var(--pink);margin:16px 0}
+.opt{display:block;width:100%;margin:8px 0;background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.1)}
+.say{min-height:48px;font-weight:600;color:var(--pink);margin-top:10px}
+.joke{background:#fff3c4;border-radius:18px;padding:14px;margin:12px 0;font-weight:600}
+.ans{display:none;background:#d9ffe5;border-radius:18px;padding:14px;margin-top:10px;animation:pop .4s}
+.arena{position:relative;height:200px;background:#f6efff;border-radius:20px;margin:12px 0;overflow:hidden}
+.arena button{position:absolute;transition:all .25s}
+.pol{padding:12px 12px 30px;border-radius:8px;box-shadow:0 10px 25px rgba(0,0,0,.2);display:inline-block;transform:rotate(-4deg);position:relative;margin:26px 10px 10px}
+.pol img,.pol .ph{width:190px;height:190px;object-fit:cover;display:block;border-radius:4px;background:#eee;font-size:90px;line-height:190px}
+.pol .cr{position:absolute;top:-34px;left:50%;transform:translateX(-50%) rotate(8deg);font-size:46px}
+.pol .st{position:absolute;right:-10px;bottom:-4px;font-size:36px}
+.heart{position:absolute;font-size:34px;cursor:pointer;user-select:none;animation:h2 .6s infinite alternate}
+@keyframes h2{to{transform:scale(1.25)}}
+label.chk{display:flex;gap:10px;align-items:center;background:#f3ecff;border-radius:14px;padding:10px 14px;margin:8px 0;text-align:left;cursor:pointer}
+label.chk input{width:22px;height:22px;accent-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mc{height:62px;font-size:30px;padding:0;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--pink))}
+.mc.on{background:#fff;transform:rotateY(0)}.mc.done{background:#d9ffe5;opacity:.8}
+.sc{position:relative;width:280px;height:120px;margin:14px auto;border-radius:16px;overflow:hidden;background:#fff3c4;display:flex;align-items:center;justify-content:center;font-weight:700;padding:10px}
+.sc canvas{position:absolute;inset:0;touch-action:none;transition:opacity .6s}
+.wh{position:relative;width:240px;margin:10px auto}
+.wh canvas{transition:transform 4s cubic-bezier(.1,.7,.1,1);border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.wh b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:30px;z-index:2}
+.hm{height:16px;background:#f3ecff;border-radius:10px;overflow:hidden}.hm i{display:block;height:100%;width:0;background:var(--pink);transition:width .2s}
+.cert{border:4px dashed var(--pink);border-radius:20px;padding:12px;background:#fff7fb}
+.bf{background:linear-gradient(135deg,#fff,#ffe6f2);border:3px solid var(--pink);border-radius:22px;padding:16px;margin:10px 0}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.q{background:#fff;color:var(--ink);font-size:12.5px;line-height:1.4;padding:12px 10px;border-radius:16px;box-shadow:0 3px 10px rgba(0,0,0,.12);text-align:left}
+.q.sel{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;transform:scale(1.04)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.gt{aspect-ratio:1;border-radius:14px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#ffd1e8,#cdb8ff);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:transform .2s}
+.gt:hover{transform:scale(1.06) rotate(-2deg)}
+.gt img{width:100%;height:100%;object-fit:cover}
+#lb{position:fixed;inset:0;background:rgba(20,10,40,.88);z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;color:#fff;padding:20px;text-align:center}
+#lb img{max-width:92%;max-height:60vh;border-radius:16px}
+#lb .ph2{font-size:110px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<canvas id="cf"></canvas>
+<div id="lb"><div id="lbc"></div><p id="lbp"></p><div><button id="lbadd">Add a photo here 📷</button> <button class="alt" id="lbx">Close ✖</button></div></div>
+<input type="file" id="gf" accept="image/*" multiple hidden>
+<div id="app">
+  <div class="cnt" id="cnt"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="card" id="stage"></div>
+  <div class="nav"><button class="alt" id="back">⬅ Back</button><button id="next">Next ➡</button></div>
+</div>
+<script>
+const S={me:"Gokul",fr:"Laxmi",photo:null,stk:"👑",frm:"#ffffff"};
+// GALLERY: put your photos here. src can be an image file name (like "photo1.jpg") or left empty for a placeholder.
+const GALLERY=[{src:"",cap:"Our first selfie 🤳"},{src:"",cap:"That food outing 🍗"},{src:"",cap:"Crazy day 😂"},{src:"",cap:"Trip memories 🌴"},{src:"",cap:"Laugh attack 🤣"},{src:"",cap:"Best day ever 💖"}];
+const timers=[];let cur=0;
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=s=>s.replaceAll("{fr}",S.fr).replaceAll("{me}",S.me);
+const unlock=()=>{const n=$("#next");n.disabled=false;n.classList.add("pulse")};
+const say=m=>{const e=$("#say");if(e)e.innerHTML=t(m)};
+let ac;const beep=f=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.08)}catch(e){}};
+document.addEventListener("click",e=>{if(e.target.closest("button"))beep(450+Math.random()*450)});
+document.addEventListener("pointermove",e=>{if(Math.random()<.35){const s=document.createElement("i");s.className="sp";s.textContent="✨";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),700)}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName!=="INPUT"&&!$("#next").disabled)$("#next").click()});
+"💖 😂 🥺 🍗 ✨ 🤝 🎈 😜 💌 🌸".split(" ").forEach((e,i)=>{const s=document.createElement("span");s.className="fl";s.textContent=e;s.style.left=(i*10+3)+"%";s.style.animationDuration=(9+i*1.5)+"s";s.style.animationDelay=(-i*2)+"s";document.body.appendChild(s)});
+
+const joke=(q,a)=>`<div class="joke">${q}</div><button id="rv">Show the answer 👀</button><div class="ans" id="ans">${a}</div>`;
+const jokeInit=()=>{$("#rv").onclick=()=>{$("#ans").style.display="block";$("#rv").style.display="none";unlock()}};
+const pol=()=>`<div class="pol" style="background:${S.frm}"><span class="cr">${S.stk}</span>${S.photo?`<img src="${S.photo}" alt="friend">`:'<div class="ph">😎</div>'}<span class="st">✨</span></div>`;
+
+const pages=[
+// 1 best friend template
+()=>({html:`<div class="emo">👯</div><h2>Hey {fr}!</h2><div class="bf"><p style="margin:0;font-size:12px;letter-spacing:3px">OFFICIAL BEST FRIEND CARD</p><h2 style="font-size:36px;color:var(--pink)">{fr} 💖</h2><p style="margin:0"><b>{me}'s Best Friend</b><br>Since forever · Rank #1 · Biriyani partner 🍗</p></div><p>{me} made a little surprise just for you.</p>`}),
+// 2 best friend question
+()=>({lock:true,html:`<div class="emo">🥹</div><h2>Honest question, {fr}...</h2><p>Do you consider {me} your best friend?</p><div class="arena" id="ar"><button id="y" style="left:14px;top:80px">Yes 💖</button><button id="n" class="alt" style="right:14px;top:80px">No 😤</button></div><div class="say" id="say"></div>`,
+ init(){const n=$("#n"),a=$("#ar");let c=0;const w=["No 😤","Nope 😝","Can't catch me 😜","Still no? 🙄","Give up 😂"];const run=e=>{e.preventDefault();n.style.right="auto";n.style.left=Math.random()*(a.clientWidth-100)+"px";n.style.top=Math.random()*(a.clientHeight-50)+"px";n.textContent=w[++c%w.length]};["pointerenter","pointerdown","touchstart","mouseover","focus"].forEach(v=>n.addEventListener(v,run));n.onclick=e=>{e.preventDefault();n.style.display="none";say("Nice try 😏 Only YES is allowed!");unlock()};$("#y").onclick=()=>{say("Knew it! 🥹💖");$("#y").disabled=true;unlock()}}}),
+// 3 sorry quotes
+()=>({lock:true,html:`<div class="emo">💬</div><h2>Little sorry notes</h2><p>Tap the one you like the most</p><div class="qs" id="qs"></div><div class="say" id="say"></div>`,
+ init(){const Q=["Saying sorry is not weakness. It's me choosing our friendship over my ego.","I may be silly, but never silly enough to lose you.","A friend like you is rare. I'm sorry I forgot to handle you with care.","You matter more to me than being right.","Please forgive me. Biriyani is on me! 🍗","Every fight proves one thing: I can't live without you."];$("#qs").innerHTML=Q.map(q=>`<button class="q">${q}</button>`).join("");document.querySelectorAll(".q").forEach(b=>b.onclick=()=>{document.querySelectorAll(".q").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");say("💌 "+b.textContent+" <br>- {me}");unlock()})}}),
+// 4 gallery
+()=>({lock:true,html:`<div class="emo">🖼️</div><h2>Our memories</h2><p>Tap a photo to open it</p><div class="gal" id="gl"></div><button class="alt" id="ga">➕ Add photos</button>`,
+ init(){const gl=$("#gl"),gf=$("#gf"),lb=$("#lb");let tg=-1;const draw=()=>{gl.innerHTML=GALLERY.map((p,i)=>`<div class="gt" data-i="${i}">${p.src?`<img src="${p.src}" alt="">`:"📷"}</div>`).join("");gl.querySelectorAll(".gt").forEach(d=>d.onclick=()=>open(+d.dataset.i))};const open=i=>{const p=GALLERY[i];tg=i;$("#lbc").innerHTML=p.src?`<img src="${p.src}" alt="">`:'<div class="ph2">📷</div>';$("#lbp").textContent=p.cap;$("#lbadd").style.display=p.src?"none":"inline-block";lb.style.display="flex";unlock()};$("#lbx").onclick=()=>lb.style.display="none";lb.onclick=e=>{if(e.target===lb)lb.style.display="none"};$("#lbadd").onclick=()=>gf.click();$("#ga").onclick=()=>{tg=-1;gf.click()};gf.onchange=e=>{[...e.target.files].forEach((f,k)=>{const r=new FileReader();r.onload=()=>{if(tg>=0&&k===0){GALLERY[tg].src=r.result;open(tg)}else GALLERY.push({src:r.result,cap:"Memory ✨"});draw()};r.readAsDataURL(f)});gf.value=""};draw()}}),
+// 2 envelope
+()=>({lock:true,html:`<div class="emo" id="env" style="cursor:pointer;font-size:110px">✉️</div><h2>Hi {fr}!</h2><p id="say">Tap the envelope to open it 👆</p>`,
+ init(){$("#env").onclick=()=>{$("#env").textContent="💌";$("#env").style.animation="bob .5s 3";$("#say").innerHTML=t("A special message from {me}: even if you are angry, please give me two minutes 🥺");unlock()}}}),
+// 3 meter
+()=>({lock:true,html:`<div class="emo" id="me2">😐</div><h2>How angry are you?</h2><p>Drag the slider. Be honest 😅</p><input type="range" id="rg" min="0" max="100" value="50"><div class="say" id="say">Slide it...</div>`,
+ init(){const f=["😇","😊","🙂","😐","😒","😠","😡","🤬","🌋"];$("#rg").oninput=e=>{const v=+e.target.value;$("#me2").textContent=f[Math.min(8,Math.floor(v/11.2))];say(v<25?"Only this little? You are the best 😍":v<60?"Medium angry... biriyani can fix that 🍗":v<90?"That's a lot. I really messed up 🥲":"A volcano! 🌋 I'm running now 🏃");unlock()}}}),
+// 4 joke
+()=>({lock:true,html:`<div class="emo">😂</div><h2>Let's lighten the mood!</h2>`+joke("Q: How do you talk to an angry friend?","A: Buy biriyani first! Mouth busy = anger low 🍗😜"),init:jokeInit}),
+// 5 typing
+()=>({html:`<div class="emo">🥺</div><h2>From my heart...</h2><p id="ty" style="min-height:170px;text-align:left"></p>`,
+ init(){const m=t("{fr}, I know I was wrong. I never wanted to hurt you, not even for a second. We fight, we laugh, we fight again, but my days are boring without you. I'm really sorry for how I behaved. It won't happen again. Promise. 💖");let i=0;const id=setInterval(()=>{$("#ty").textContent=m.slice(0,++i);if(i>=m.length){clearInterval(id)}},35);timers.push(id)}}),
+// 6 quiz
+()=>({lock:true,html:`<div class="emo">🤔</div><h2>What should I have done?</h2><button class="opt" data-r="Correct! I was lazy 😭 I'll call you daily from now!">📞 Called you</button><button class="opt" data-r="Deal! Next time double biriyani with extra raita 🍗🥳">🍗 Bought you biriyani</button><button class="opt" data-r="Also correct! Staying silent was the safest move 🤐😂">🤐 Done nothing</button><div class="say" id="say"></div>`,
+ init(){document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{say(b.dataset.r);unlock()})}}),
+// 7 photo
+()=>({html:`<div class="emo">📸</div><h2>Upload your cutest photo!</h2><p>I'll put a VIP frame on it. The photo stays on your device only.</p><div id="pv">${pol()}</div><div id="sk"><button class="alt" data-s="👑">👑</button> <button class="alt" data-s="😎">😎</button> <button class="alt" data-s="🎩">🎩</button> <button class="alt" data-s="🌸">🌸</button></div><p>Frame colour: <input type="color" id="fc" value="#ffffff"></p><button onclick="document.getElementById('fi').click()">📷 Choose photo</button><input type="file" id="fi" accept="image/*" hidden><p style="font-size:12px">You can skip this and press Next 😉</p>`,
+ init(){const r=()=>$("#pv").innerHTML=pol();$("#fi").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{S.photo=fr.result;r()};fr.readAsDataURL(f)};document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.stk=b.dataset.s;r()});$("#fc").oninput=e=>{S.frm=e.target.value;r()}}}),
+// 8 memory
+()=>({lock:true,html:`<div class="emo">🧠</div><h2>Memory match!</h2><p>Match all pairs. Moves: <b id="mv">0</b></p><div class="grid" id="gd"></div>`,
+ init(){const e=["🍗","💖","😂","🎈","🤝","🌸"],d=[...e,...e].sort(()=>Math.random()-.5);let a=null,lock=0,ok=0,m=0;$("#gd").innerHTML=d.map((x,i)=>`<button class="mc" data-i="${i}">❓</button>`).join("");document.querySelectorAll(".mc").forEach(b=>b.onclick=()=>{if(lock||b===a||b.classList.contains("done"))return;b.textContent=d[b.dataset.i];b.classList.add("on");if(!a){a=b;return}$("#mv").textContent=++m;if(d[a.dataset.i]===d[b.dataset.i]){a.classList.add("done");b.classList.add("done");a=null;if(++ok===6)unlock()}else{lock=1;const x=a;a=null;setTimeout(()=>{x.textContent=b.textContent="❓";x.classList.remove("on");b.classList.remove("on");lock=0},700)}})}}),
+// 9 joke
+()=>({lock:true,html:`<div class="emo">🤣</div><h2>Another one!</h2>`+joke("Q: Who leaves people on 'seen'?","A: {fr}... but today I'm the one saying sorry, so we're tied! 😜"),init:jokeInit}),
+// 11 hugs
+()=>({lock:true,html:`<div class="emo" id="hg">🤗</div><h2>Send me a hug!</h2><p>Tap the button 10 times</p><div class="hm"><i id="hb"></i></div><br><button id="hb2">Hug 🤗</button><div class="say" id="say"></div>`,
+ init(){let n=0;$("#hb2").onclick=()=>{n++;$("#hb").style.width=n*10+"%";$("#hg").style.fontSize=(70+n*5)+"px";if(n>=10){say("Aww, hug received! 🥰");$("#hb2").disabled=true;unlock()}}}}),
+// 12 hearts
+()=>({lock:true,html:`<div class="emo">🎮</div><h2>Catch the hearts!</h2><p>Catch 5: <b id="sc">0</b>/5</p><div class="arena" id="ar"></div>`,
+ init(){let c=0;const a=$("#ar");const id=setInterval(()=>{const h=document.createElement("span");h.className="heart";h.textContent=["💖","💘","💝","💗"][Math.random()*4|0];h.style.left=Math.random()*(a.clientWidth-40)+"px";h.style.top=Math.random()*(a.clientHeight-40)+"px";h.onclick=()=>{h.remove();$("#sc").textContent=++c;if(c>=5){clearInterval(id);a.innerHTML="<h2 style='padding-top:70px'>🎉 Great! 🎉</h2>";unlock()}};a.appendChild(h);setTimeout(()=>h.remove(),2200)},650);timers.push(id)}}),
+// 13 scratch
+()=>({lock:true,html:`<div class="emo">🎟️</div><h2>Scratch card</h2><p>Scratch to see your prize!</p><div class="sc"><span>🏆 {fr} is my favourite person in the world! 💖</span><canvas id="cv" width="280" height="120"></canvas></div>`,
+ init(){const c=$("#cv"),x=c.getContext("2d");x.fillStyle="#b9a6ff";x.fillRect(0,0,280,120);x.fillStyle="#fff";x.font="bold 20px sans-serif";x.textAlign="center";x.fillText("Scratch here ✨",140,66);let d=0,n=0;c.onpointerdown=()=>d=1;window.onpointerup=()=>d=0;c.onpointermove=e=>{if(!d)return;const r=c.getBoundingClientRect();x.globalCompositeOperation="destination-out";x.beginPath();x.arc((e.clientX-r.left)*280/r.width,(e.clientY-r.top)*120/r.height,16,0,7);x.fill();if(++n===45){c.style.opacity=0;unlock()}}}}),
+// 14 wheel
+()=>({lock:true,html:`<div class="emo">🎡</div><h2>Spin the wheel!</h2><p>Spin to decide what I owe you</p><div class="wh"><b>▼</b><canvas id="wc" width="240" height="240"></canvas></div><button id="sp">SPIN 🎡</button><div class="say" id="say"></div>`,
+ init(){const L=["Biriyani 🍗","Movie 🎬","Ice cream 🍦","Big hug 🤗","Coffee ☕","Selfie 🤳"],C=["#ff8fb8","#b8a1ff","#8fd6ff","#ffd68f","#9fe8b5","#ffb0a0"],c=$("#wc"),x=c.getContext("2d");L.forEach((l,i)=>{const a=-Math.PI/2+i*Math.PI/3;x.beginPath();x.moveTo(120,120);x.arc(120,120,120,a,a+Math.PI/3);x.fillStyle=C[i];x.fill();x.save();x.translate(120,120);x.rotate(a+Math.PI/6);x.fillStyle="#2b1b3d";x.font="bold 13px sans-serif";x.textAlign="right";x.fillText(l,105,5);x.restore()});let rot=0,busy=0;$("#sp").onclick=()=>{if(busy)return;busy=1;rot+=1440+Math.random()*360;c.style.transform=`rotate(${rot}deg)`;setTimeout(()=>{const i=Math.floor(((360-rot%360)%360)/60);say("Deal! I owe you: "+L[i]+" ✅");busy=0;unlock()},4100)}}}),
+// 15 promises
+()=>({lock:true,html:`<div class="emo">🤞</div><h2>My promises</h2><p>Tick them all:</p><label class="chk"><input type="checkbox"> I won't hurt you again</label><label class="chk"><input type="checkbox"> We'll talk it out when we're angry</label><label class="chk"><input type="checkbox"> The biriyani treat is pending 🍗</label><label class="chk"><input type="checkbox"> I'll always support you</label>`,
+ init(){const cs=document.querySelectorAll(".chk input");cs.forEach(c=>c.onchange=()=>{if([...cs].every(x=>x.checked))unlock()})}}),
+// 16 certificate
+()=>({html:`<div class="emo">🏆</div><h2>Official Certificate</h2><div class="cert"><p><b>{fr}</b><br>"Best Friend of the Century" 🏅</p>${pol()}<p style="font-size:13px">Presented by: {me}<br>Valid forever, no refunds 😜</p></div>`}),
+// 17 final
+()=>({html:`<div class="emo">💖</div><h2>So {fr}...</h2><p>Can we talk again? Friends again? 🥹</p><button class="opt" id="f1">Okay, forgiven! 💖</button><button class="opt" id="f2">Yes (another yes) 😌</button><div class="say" id="say"></div><p style="font-size:12px">Take a screenshot and send it to me 😄</p>`,
+ init(){const g=()=>{say("Love you {fr}! The treat is on me 🍗🥳");boom()};$("#f1").onclick=g;$("#f2").onclick=g}})
+];
+
+function go(i){
+  timers.splice(0).forEach(clearInterval);
+  cur=i;const p=pages[i]();
+  $("#stage").innerHTML=t(p.html);
+  const st=$("#stage");st.style.animation="none";st.offsetWidth;st.style.animation="";
+  $("#next").disabled=!!p.lock;$("#next").classList.remove("pulse");
+  $("#next").style.visibility=i===pages.length-1?"hidden":"visible";
+  $("#back").style.visibility=i===0?"hidden":"visible";
+  $("#bar").style.width=((i+1)/pages.length*100)+"%";
+  $("#cnt").textContent=`Page ${i+1} / ${pages.length}`;
+  if(p.init)p.init();
+}
+$("#next").onclick=()=>go(Math.min(cur+1,pages.length-1));
+$("#back").onclick=()=>go(Math.max(cur-1,0));
+function boom(){
+  const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const ps=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20,r:Math.random()*7+3,vy:Math.random()*4+2,vx:Math.random()*4-2,c:`hsl(${Math.random()*360},90%,60%)`}));
+  let f=0;(function d(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++f<260)requestAnimationFrame(d);else x.clearRect(0,0,c.width,c.height)})();
+}
+go(0);
+</script>
+</body>
+</html>
